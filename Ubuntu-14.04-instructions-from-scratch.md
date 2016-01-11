@@ -45,7 +45,7 @@ cp secrets.py.example secrets.py
 nano secrets.py
 ```
 
-Make a python virtualenv (so that you're using python3.* not the default python2.*), activate and install the required python modules
+Make a python virtualenv (so that you're using python3.* not the default python2.*), activate it and install the required python modules
 ```
 virtualenv -p /usr/bin/python3 venv
 source venv/bin/activate
