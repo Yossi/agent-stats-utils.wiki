@@ -24,7 +24,7 @@ Sign in as root. This will drop you into the mysql commandline. Just roll with i
 ```
 mysql -u root -p
 ```
-Create a user named "user" with password "password" and a db named agent_stats (you need to remember what you actually set here and change it in secrets.py later)
+Create a user named "user" with password "password" and a db named agent_stats (you need to remember what user/pass you actually set here and change it in secrets.py later)
 ```sql
 create user 'user'@'localhost' identified by 'password';
 create database agent_stats;
