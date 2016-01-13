@@ -15,7 +15,7 @@ cd agent-stats-utils
 Get phantomjs, unpack it and move the binary to where the code expects it
 ```
 wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-1.9.8-linux-x86_64.tar.bz2
-bzip2 -dc phantomjs-1.9.8-linux-x86_64.tar.bz2| tar xvf -
+bzip2 -dc phantomjs-1.9.8-linux-x86_64.tar.bz2 | tar xvf -
 cp phantomjs-1.9.8-linux-x86_64/bin/phantomjs .
 ```
 
