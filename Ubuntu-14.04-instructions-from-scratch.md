@@ -52,7 +52,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-First run will ask you to log into your google account. Note: snarf can take a very long time if you have groups with thousands of agents. Just be patient.
+First run will ask you to login to your google account. Note: snarf can take a very long time if you have groups with thousands of agents. Just be patient.
 ```
 python agent_stats.py snarf
 ```
