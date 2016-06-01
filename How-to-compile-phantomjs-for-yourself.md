@@ -17,15 +17,15 @@ find the line:
     `return new CookieJar(m_config.cookiesFile() != "" ? m_config.cookiesFile() : filePath,this);`  
 save and exit the editor  
 
-if you are using python3:
-open src/qt/qtwebkit/Source/JavaScriptCore/disassembler/udi86/ud_opcode.py
-find the 3 lines that contain:
-    `(int(v) / 32)`
-and replace with double slash `//` like so:
-    `(int(v) // 32)`
+if you are using python3:  
+open src/qt/qtwebkit/Source/JavaScriptCore/disassembler/udi86/ud_opcode.py  
+find the 3 lines that contain:  
+    `(int(v) / 32)`  
+and replace with double slash `//` like so:  
+    `(int(v) // 32)`  
 This is how floor division is done in python3, while this seems to be written
 with the python2 (and most c languages) division in mind.
-save and exit the editor
+save and exit the editor  
 
 `./build.py`
 
