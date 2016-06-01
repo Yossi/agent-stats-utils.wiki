@@ -24,7 +24,7 @@ find the 3 lines that contain:
 and replace with double slash `//` like so:  
     `(int(v) // 32)`  
 This is how floor division is done in python3, while this seems to be written
-with the python2 (and most c languages) division in mind.
+with the python2 (and most c languages) division in mind.  
 save and exit the editor  
 
 `./build.py`
