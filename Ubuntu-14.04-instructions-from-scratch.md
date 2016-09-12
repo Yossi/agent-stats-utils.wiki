@@ -52,7 +52,8 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-First run will ask you to login to your google account. Note: snarf can take a very long time if you have groups with thousands of agents. On the order of 15-20 minutes for 10,000 agents. Just be patient.
+First time phantomjs is run it will ask you to login to your google account. 
+Note: snarf can take a very long time if you have groups with thousands of agents. On the order of 15-20 minutes for 10,000 agents. Just be patient.
 ```
 python agent_stats.py snarf
 ```
