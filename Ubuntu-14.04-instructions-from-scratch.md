@@ -6,7 +6,7 @@ Install some stuff
 sudo apt-get install mysql-server git python-virtualenv libfontconfig -y
 ```
 
-Get the code to your server
+Get the code on to your server
 ```
 git clone https://github.com/Yossi/agent-stats-utils.git
 cd agent-stats-utils
