@@ -13,6 +13,8 @@ pip install selenium
 
 First run a window will appear with a google login screen. Make sure you do this first run in a place where you will actually see this window. Get through that until you wind up on the agent-stats site, then hop back over to the command line where the script is waiting for you to hit enter and do that.
 
+You can check that the script really did something by visiting https://www.agent-stats.com/export.php and checking the very last (most recent) row in the table there. It should be an exact copy of the row immediately above it (except AP+1) and the last column should say "statfixer".
+
 All subsequent runs should run all the way through without any input needed from you so long as the cookies.pkl file created during the first run is found. It's possible this cookie will expire eventually, I don't know.
 
 When you move to running this on a headless server, you need to bring this cookies.pkl file along with you too.
@@ -23,3 +25,5 @@ TODO: small script that sees what the newest chromedriver is and downloads and u
       https://chromedriver.storage.googleapis.com/LATEST_RELEASE
 
 TODO: explain how to get chrome on headless server
+
+TODO: explain what time to run this and why
