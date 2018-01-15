@@ -1,3 +1,5 @@
+This page is out of date a little. It's only retained here for archive purposes. Please use the page with instructions for the newest OS.
+
 ### On a fresh ubuntu 14.04 install this is what you need to do.  
 Should not be difficult to adapt to whatever it is you are running.
 
