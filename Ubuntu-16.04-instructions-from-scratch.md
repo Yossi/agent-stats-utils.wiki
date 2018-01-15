@@ -55,7 +55,7 @@ python agent_stats.py snarf
 How to make cron and virtualenv play nice http://stackoverflow.com/questions/3287038/cron-and-virtualenv
 
 ***
-###sample crontab entries
+### sample crontab entries
 every day at 2am and 2pm snarf and email me if there are results  
 ```
 0 2,14 * * * cd /home/ubuntu/agentstats && /home/ubuntu/agent-stats-utils/venv/bin/python /home/ubuntu/agent-stats-utils/agent_stats.py snarf -m me@gmail.com -s "snarf results"
