@@ -32,7 +32,7 @@ Import the tables set out in schema.sql. This will wipe out any existing tables 
 mysql -u user -p agent_stats < schema.sql
 ```
 
-Visit https://www.agent-stats.com/preferences.php and create a free API key. You will need this in secrets.py
+Visit https://www.agent-stats.com/preferences.php and create a free API key. You will need this in secrets.py  
 Make a copy of the secrets file and edit it. If you don't know how to use nano just use vi :D
 ```
 cp secrets.py.example secrets.py
