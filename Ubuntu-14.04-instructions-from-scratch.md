@@ -12,13 +12,6 @@ git clone https://github.com/Yossi/agent-stats-utils.git
 cd agent-stats-utils
 ```
 
-If you want to monitor for pending agents, get phantomjs, unpack it and move the binary to where the code expects it
-```
-wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-1.9.8-linux-x86_64.tar.bz2
-bzip2 -dc phantomjs-1.9.8-linux-x86_64.tar.bz2 | tar xvf -
-cp phantomjs-1.9.8-linux-x86_64/bin/phantomjs .
-```
-
 Say you created a root user when you installed MySQL.
 Sign in as root. This will drop you into the mysql commandline. Just roll with it.
 ```
@@ -39,6 +32,7 @@ Import the tables set out in schema.sql. This will wipe out any existing tables 
 mysql -u user -p agent_stats < schema.sql
 ```
 
+Visit https://www.agent-stats.com/preferences.php and create a free API key. You will need this in secrets.py
 Make a copy of the secrets file and edit it. If you don't know how to use nano just use vi :D
 ```
 cp secrets.py.example secrets.py
@@ -52,7 +46,6 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-First time phantomjs is run it will ask you to login to your google account. 
 Note: snarf can take a very long time if you have groups with thousands of agents. On the order of 15-20 minutes for 10,000 agents. Just be patient.
 ```
 python agent_stats.py snarf
@@ -75,7 +68,7 @@ every monday at noon email me the weekly results for the 'Bay Area X-Faction' gr
 ```
 0 12 * * 1 cd /home/ubuntu/agentstats && /home/ubuntu/agent-stats-utils/venv/bin/python /home/ubuntu/agent-stats-utils/agent_stats.py weekly --group 'Bay Area X-Faction' --mail me@gmail.com
 ```
-at 6:01 am on the first of each month email me the top fifteen monthly results
+at 6:01 am on the first of each month email me the top fifteen monthly results and attach a copy of the results in a txt attachment
 ```
-1 6 1 * * cd /home/ubuntu/agentstats && /home/ubuntu/agent-stats-utils/venv/bin/python /home/ubuntu/agent-stats-utils/agent_stats.py monthly -n 15 --group 'Bay Area X-Faction' --mail me@gmail.com
+1 6 1 * * cd /home/ubuntu/agentstats && /home/ubuntu/agent-stats-utils/venv/bin/python /home/ubuntu/agent-stats-utils/agent_stats.py monthly -n 15 --group 'Bay Area X-Faction' --mail me@gmail.com --attach
 ```
