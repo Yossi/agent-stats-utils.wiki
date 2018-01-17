@@ -2,12 +2,13 @@ Statfixer uses headless chrome to automatically upload another (duplicate, mostl
 
 You need to have chrome installed (I'll get into how to have that on a headless machine later) and chromedriver. Get chromedriver for your OS here https://sites.google.com/a/chromium.org/chromedriver/downloads
 
-On Ubuntu 16.04 this look like:
+On Ubuntu 16.04 this looks like:
 ```
 wget https://chromedriver.storage.googleapis.com/$(curl https://chromedriver.storage.googleapis.com/LATEST_RELEASE)/chromedriver_linux64.zip
 sudo apt install unzip
 unzip chromedriver_linux64.zip
 ```
+Edit to match your OS and arch. Or do it manually.
 
 Now and then as chrome updates itself, chromedriver will fall far enough out of date that it no longer works with the chrome you have. You will then need to download the latest chromedriver again from the link above.
 
@@ -27,11 +28,6 @@ All subsequent runs should run all the way through without any input needed from
 When you move to running this on a headless server, you need to bring this cookies.pkl file along with you too.
 
 ***
-
-TODO: small script that sees what the newest chromedriver is and downloads and unpacks it
-      wget https://chromedriver.storage.googleapis.com/$(curl https://chromedriver.storage.googleapis.com/LATEST_RELEASE)/chromedriver_linux64.zip
-sudo apt install unzip
-unzip chromedriver_linux64.zip
 
 TODO: explain how to get chrome on headless server
 
