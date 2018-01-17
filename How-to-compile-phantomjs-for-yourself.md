@@ -21,7 +21,7 @@ if you are using python3:
 open src/qt/qtwebkit/Source/JavaScriptCore/disassembler/udi86/ud_opcode.py  
 find the 3 lines that contain:  
     `(int(v) / 32)`  
-and replace with double slashs `//` like so:  
+and replace with double slashes `//` like so:  
     `(int(v) // 32)`  
 This is how floor division is done in python3, while this seems to be written
 with the python2 (and most c languages) division in mind.  
