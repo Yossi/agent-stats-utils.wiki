@@ -4,8 +4,8 @@ You need to have Chrome installed (I'll get into how to have that on a headless 
 
 On Ubuntu 16.04 this looks like running the following in the directory where statsfixer will run:
 ```
-wget https://chromedriver.storage.googleapis.com/$(curl https://chromedriver.storage.googleapis.com/LATEST_RELEASE)/chromedriver_linux64.zip
 sudo apt install unzip
+wget https://chromedriver.storage.googleapis.com/$(curl https://chromedriver.storage.googleapis.com/LATEST_RELEASE)/chromedriver_linux64.zip
 unzip chromedriver_linux64.zip
 ```
 Edit to match your OS and arch. Or do it manually.
