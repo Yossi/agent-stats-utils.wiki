@@ -1,4 +1,4 @@
-Statfixer uses headless Chrome to automatically upload another (duplicate, mostly) data point so that the time stamp is updated. You need to run this once on a machine with a graphical interface so you can navigate through Google's sign in page and end up with a cookie (as cookies.pkl) that you then upload to your server where this will run headless. This should go without saying, but I'm saying it anyway, YOU NEED TO PROTECT cookies.pkl VERY WELL. If anyone gets a copy of it, they get access to your google account. 2FA will not save your butt here.
+Statfixer uses headless Chrome to automatically upload another (duplicate, mostly) data point so that the time stamp is updated. You need to run this once on a machine with a graphical interface so you can navigate through Google's sign in page and end up with a signed in browser profile (in profile/) that you then upload to your server where this will run headless. This should go without saying, but I'm saying it anyway, YOU NEED TO PROTECT profile/ VERY WELL. If anyone gets a copy of it, they get access to your google account. 2FA will not save your butt here.
 
 You need to have Chrome installed (I'll get into how to have that on a headless machine later) and chromedriver. Get chromedriver for your OS here https://sites.google.com/a/chromium.org/chromedriver/downloads
 
@@ -10,7 +10,7 @@ unzip chromedriver_linux64.zip
 ```
 Edit to match your OS and arch. Or do it manually.
 
-Now and then as Chrome updates itself, chromedriver will fall far enough out of date that it no longer works with the Chrome you have. You will then need to download the latest chromedriver again from the link above.
+Now and then as Chrome updates itself, chromedriver will fall far enough out of date that it no longer works with the Chrome version you have. You will then need to download the latest chromedriver again from the link above.
 
 Create and activate a virtualenv to run this in (or use the one you setup earlier, if you want to run in the same place)
 ```
@@ -23,9 +23,9 @@ First run a window will appear with a google login screen. Make sure you do this
 
 You can verify that the script really did something by visiting https://www.agent-stats.com/export.php and checking the very last (most recent) row in the table there. It should be an exact copy of the row immediately above it (+1 AP) and the last column should say "statfixer".
 
-All subsequent runs should run all the way through without any input needed from you so long as the cookies.pkl file created during the first run is found. It's possible this cookie will expire eventually, I don't know.
+All subsequent runs should run all the way through without any input needed from you so long as the browser profile created during the first run is found. It's possible the cookie in there will expire eventually, I don't know.
 
-When you move to running this on a headless server, you need to bring this cookies.pkl file along with you too.
+When you move to running this on a headless server, you need to bring this profile/ folder along with you too.
 
 ***
 How to get Chrome on headless server:
@@ -36,6 +36,7 @@ sudo apt update
 sudo apt -y install google-chrome-stable
 ```
 This last command installs a crap ton of stuff. Like 100MB of stuff.
+
 from https://gist.github.com/ziadoz/3e8ab7e944d02fe872c3454d17af31a5 more or less
 
 TODO: explain what time to run this and why
