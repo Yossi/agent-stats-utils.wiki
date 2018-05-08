@@ -46,5 +46,3 @@ sudo apt -y install google-chrome-stable
 This last command installs a crap ton of stuff. Like 100MB of stuff.
 
 from https://gist.github.com/ziadoz/3e8ab7e944d02fe872c3454d17af31a5 more or less
-
-TODO: explain what time to run this and why
