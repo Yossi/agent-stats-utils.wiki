@@ -31,7 +31,7 @@ Then add HEADLESS = True to your secrets.py file.
 ***
 Why does statfixer.py even exist?
 
-When agent-stats is a tasked with getting weekly stats it takes the time right now, subtracts 168 hours and that's as far back as it will look. Then it subtracts the earliest stat it found from the latest one and that is your score for the week. If you only have one upload in range of this week then the earliest and the latest are the same and the difference is zero, and your weekly score is missing.
+When agent-stats is a tasked with getting weekly stats it takes the time right now, subtracts 168 hours and that's as far back as it will look. Then it subtracts the earliest stat it found from the latest one and that is your score for the week. If you only have one upload in range of this week then the earliest and the latest are the same and the difference is zero, and your weekly score will be missing.
 To avoid this, you just needed to have uploaded a stat a little under 168 hours before you take the weekly snapshot. Or in other words, shortly after you took the snapshot last week.
 Say you take a snapshot every Monday at 6am, you of course remember to upload your stats Sunday night before you go to sleep to cap off your week, but Sunday night is too far back to count as a start for next week. You need a copy of that upload from Sunday night to exist in the agent-stats database with a timestamp after 6am Monday. Enter statfixer.py. You simply configure it to run after your automated 6am snapshot and it will reach back, grab your Sunday night upload and repost it as a Monday morning upload, ready to act as the start of your week. Even if you forget to upload at all this coming week except for SundaY night.
 
