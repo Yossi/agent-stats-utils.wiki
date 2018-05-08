@@ -10,7 +10,7 @@ unzip chromedriver_linux64.zip
 ```
 Edit to match your OS and arch. Or do it manually.
 
-Now and then as Chrome updates itself, chromedriver will fall far enough out of date that it no longer works with the Chrome version you have. You will then need to download the latest chromedriver again from the link above.
+Now every time statfixer.py runs it will check if a new version of chromedriver exists and download it if it does. This probably means you should allow your Chrome up to update itself as well.
 
 Create and activate a virtualenv to run this in (or use the one you setup earlier, if you want to run in the same place)
 ```
@@ -21,14 +21,22 @@ pip install selenium
 
 First run a window will appear with a google login screen. Make sure you do this first run in a place where you will actually see this window. Get through that until you wind up on the agent-stats site, then hop back over to the command line where the script is waiting for you to hit enter and do that.
 
-You can verify that the script really did something by visiting https://www.agent-stats.com/export.php and checking the very last (most recent) row in the table there. It should be an exact copy of the row immediately above it (+1 AP) and the last column should say "statfixer".
+You can verify that the script really did something by visiting https://www.agent-stats.com/export.php and checking the very bottom (most recent) row in the table there. It should be an exact copy of the row immediately above it (+1 AP) and the last column should say "statfixer".
 
 All subsequent runs should run all the way through without any input needed from you so long as the browser profile created during the first run is found. It's possible the cookie in there will expire eventually, I don't know.
 
 When you move to running this on a headless server, you need to bring this profile/ folder along with you too.
+Then add HEADLESS = True to your secrets.py file.
 
 ***
-How to get Chrome on headless server:
+Why does statfixer.py even exist?
+
+When agent-stats is a tasked with getting weekly stats it takes the time right now, subtracts 168 hours and that's as far back as it will look. Then it subtracts the earliest stat it found from the latest one and that is your score for the week. If you only have one upload in range of this week then the earliest and the latest are the same and the difference is zero, and your weekly score is missing.
+To avoid this, you just needed to have uploaded a stat a little under 168 hours before you take the weekly snapshot. Or in other words, shortly after you took the snapshot last week.
+Say you take a snapshot every Monday at 6am, you of course remember to upload your stats Sunday night before you go to sleep to cap off your week, but Sunday night is too far back to count as a start for next week. You need a copy of that upload from Sunday night to exist in the agent-stats database with a timestamp after 6am Monday. Enter statfixer.py. You simply configure it to run after your automated 6am snapshot and it will reach back, grab your Sunday night upload and repost it as a Monday morning upload, ready to act as the start of your week. Even if you forget to upload at all this coming week except for SundaY night.
+
+***
+How to get Chrome on headless ubuntu server:
 ```
 curl -sS -o - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add
 sudo sh -c 'echo "deb http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list'
