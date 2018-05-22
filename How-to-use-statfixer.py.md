@@ -10,7 +10,7 @@ unzip chromedriver_linux64.zip
 ```
 Edit to match your OS and arch. Or do it manually.
 
-Now every time statfixer.py runs it will check if a new version of chromedriver exists and download it if it does. This probably means you should allow your Chrome up to update itself as well.
+Now every time statfixer.py runs it will check if a new version of chromedriver exists and download it if it does. This probably means you should allow your Chrome to update itself as well.
 
 Create and activate a virtualenv to run this in (or use the one you setup earlier, if you want to run in the same place)
 ```
