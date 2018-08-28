@@ -6,11 +6,6 @@ Install some stuff
 sudo apt install mysql-server git python-virtualenv -y
 ```
 
-Configure MySQL
-```
-sudo mysql_secure_installation
-```
-
 Get the code on to your server
 ```
 git clone https://github.com/Yossi/agent-stats-utils.git
@@ -19,7 +14,7 @@ cd agent-stats-utils
 
 Sign in to MySQl as root. This will drop you into the mysql commandline. Just roll with it.
 ```
-mysql -u root -p
+sudo mysql -u root
 ```
 Create a user named "user" with password "password" (you need to remember what user/pass you actually set here and change it in secrets.py later) and a db named agent_stats 
 ```sql
