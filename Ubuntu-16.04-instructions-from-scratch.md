@@ -6,14 +6,18 @@ Install some stuff
 sudo apt install mysql-server git python-virtualenv -y
 ```
 
+Configure MySQL
+```
+sudo mysql_secure_installation
+```
+
 Get the code on to your server
 ```
 git clone https://github.com/Yossi/agent-stats-utils.git
 cd agent-stats-utils
 ```
 
-Say you created a root user when you installed MySQL.
-Sign in as root. This will drop you into the mysql commandline. Just roll with it.
+Sign in to MySQl as root. This will drop you into the mysql commandline. Just roll with it.
 ```
 mysql -u root -p
 ```
