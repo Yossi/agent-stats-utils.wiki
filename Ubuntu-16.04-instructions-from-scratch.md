@@ -12,7 +12,7 @@ git clone https://github.com/Yossi/agent-stats-utils.git
 cd agent-stats-utils
 ```
 
-Sign in to MySQl as root. This will drop you into the mysql commandline. Just roll with it.
+Sign in to MySQL as root. This will drop you into the mysql commandline. Just roll with it.
 ```
 sudo mysql -u root
 ```
