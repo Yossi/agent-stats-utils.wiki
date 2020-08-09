@@ -8,7 +8,7 @@ Create and activate a virtualenv to run this in (or use the one you setup earlie
 ```
 virtualenv -p python3 venv
 source venv/bin/activate
-pip install selenium
+pip install git+https://github.com/Yossi/webdriver#webdriver
 ```
 
 First run a window will appear with a google login screen. Make sure you do this first run in a place where you will actually see this window. Get through that until you wind up on the agent-stats site, then hop back over to the command line where the script is waiting for you to hit enter and do that.
