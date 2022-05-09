@@ -1,4 +1,7 @@
 This is required after the end of May 2022 due to a change in google policy.
+it is also required after commit ee31b84 where the legacy email code was dropped in favor of oauth thing.
+
+[if you already have an existing setup, open secrets.py and delete the gmail_pwd line. also, rename gmail_user to gmail_sender]
 
 you will need to setup an app on the google developer console
 login to the google account that will be doing the sending, then go to
